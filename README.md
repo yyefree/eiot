@@ -15,6 +15,10 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+[![CI](https://github.com/yyefree/eiot/actions/workflows/ci.yml/badge.svg)](https://github.com/yyefree/eiot/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yyefree/eiot?color=blue)](https://github.com/yyefree/eiot/releases)
+[![Go Report Card](https://goreportcard.com/badge/github.com/yyefree/eiot)](https://goreportcard.com/report/github.com/yyefree/eiot)
+
 </div>
 
 ---
@@ -367,6 +371,17 @@ cd mobile
 flutter pub get
 flutter run
 ```
+
+## 维护与发布
+
+| 项目 | 说明 |
+| --- | --- |
+| 维护者 | [@yyefree](https://github.com/yyefree)（主要维护者） |
+| 持续集成 | GitHub Actions：后端 `go build` / `go vet` / `go test -race` / `go mod tidy` 校验，前端 `npm ci` + 生产构建 |
+| 版本发布 | 遵循语义化版本，发布记录见 [CHANGELOG.md](CHANGELOG.md) 与 [Releases](https://github.com/yyefree/eiot/releases) |
+| 参与贡献 | 见 [CONTRIBUTING.md](CONTRIBUTING.md)；一个 PR 只解决一个问题，合并前 CI 必须通过 |
+| 安全问题 | 见 [SECURITY.md](SECURITY.md)，请通过 GitHub 私密漏洞报告通道提交，勿公开 issue |
+| 文档 | [功能说明文档.md](功能说明文档.md)（实现细节与接口说明）、[物联网综合管理平台需求文档.md](物联网综合管理平台需求文档.md)（需求与验收口径） |
 
 ## License
 
