@@ -296,7 +296,7 @@ type Rule struct {
 	Name        string    `gorm:"size:128" json:"name"`
 	Description string    `gorm:"size:512" json:"description"`
 	Type        string    `gorm:"size:32;default:auto" json:"type"` // auto / scene_linkage
-	Enabled     bool      `gorm:"default:true" json:"enabled"`
+	Enabled     bool      `gorm:"not null;default:false" json:"enabled"`
 	TriggerJSON string    `gorm:"type:text" json:"trigger_json"` // 触发条件 JSON
 	ActionJSON  string    `gorm:"type:text" json:"action_json"`  // 执行动作 JSON
 	CreatedBy   uint      `json:"created_by"`
