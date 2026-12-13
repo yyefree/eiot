@@ -171,7 +171,7 @@ type Scene struct {
 	Name      string    `gorm:"size:64" json:"name"`
 	Icon      string    `gorm:"size:255" json:"icon"`
 	Type      string    `gorm:"size:16;default:manual" json:"type"` // manual / auto
-	Enabled   bool      `gorm:"default:true" json:"enabled"`
+	Enabled   bool      `gorm:"not null;default:false" json:"enabled"`
 	SortOrder int       `gorm:"default:0" json:"sort_order"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
@@ -270,7 +270,7 @@ type AlertRule struct {
 	Property    string    `gorm:"size:64" json:"property"`
 	Operator    string    `gorm:"size:8" json:"operator"` // >, <, ==, >=, <=, !=
 	Threshold   string    `gorm:"size:64" json:"threshold"`
-	Enabled     bool      `gorm:"default:true" json:"enabled"`
+	Enabled     bool      `gorm:"not null;default:false" json:"enabled"`
 	NotifyType  string    `gorm:"size:16;default:message" json:"notify_type"` // message / webhook
 	NotifyURL   string    `gorm:"size:512" json:"notify_url"`
 	CreatedBy   uint      `json:"created_by"`
@@ -395,7 +395,7 @@ type DataFlow struct {
 	TargetType  string    `gorm:"size:32" json:"target_type"` // republish / mysql / timeseries / http
 	TargetTopic string    `gorm:"size:256" json:"target_topic"`
 	TargetConfig string   `gorm:"type:text" json:"target_config"` // 目标配置 JSON
-	Enabled     bool      `gorm:"default:true" json:"enabled"`
+	Enabled     bool      `gorm:"not null;default:false" json:"enabled"`
 	CreatedBy   uint      `json:"created_by"`
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
@@ -422,7 +422,7 @@ type ProtocolGateway struct {
 	Host       string    `gorm:"size:128" json:"host"`       // 监听地址
 	Port       int       `json:"port"`                       // 监听端口
 	Config     string    `gorm:"type:text" json:"config"`    // 协议特定配置 JSON
-	Enabled    bool      `gorm:"default:true" json:"enabled"`
+	Enabled    bool      `gorm:"not null;default:false" json:"enabled"`
 	CreatedBy  uint      `json:"created_by"`
 	CreatedAt  time.Time `json:"created_at"`
 	UpdatedAt  time.Time `json:"updated_at"`

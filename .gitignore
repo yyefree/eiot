@@ -80,3 +80,7 @@ app_ui*.xml
 # 测试输出截图目录
 test_output/
 screenshots/
+
+# 部署产物（编译生成的二进制，不入库）
+deploy/eiot-server
+deploy/eiot-server.exe

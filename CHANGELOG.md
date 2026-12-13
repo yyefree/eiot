@@ -2,6 +2,17 @@
 
 本项目的所有重要变更记录在此文件中，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.0.1] - 2026-12-14
+
+### 修复
+
+- 统一修复其余四个模型的 `Enabled` 字段 `default:true` 陷阱：`Scene`（场景）、`AlertRule`（告警规则）、`DataFlow`（数据流转）、`ProtocolGateway`（协议网关）改为 `not null;default:false`。此前以禁用状态创建时，GORM 会跳过零值，写入被数据库默认值覆盖为 `true`，导致本应关闭的实体实际处于启用状态。各创建入口（`CreateScene` / `CreateAlertRule` / `CreateDataFlow` / `CreateProtocolGateway`）本就显式置为 `true`，业务默认行为不变。
+- 新增回归测试 `enabled_flag_test.go`，覆盖四个模型的禁用状态持久化与创建入口的启用默认值。
+
+### 工程化
+
+- 从仓库与历史提交中移除误提交的 17.4MB 已编译二进制 `deploy/eiot-server`，并加入 `.gitignore`。
+
 ## [v1.0.0] - 2026-12-14
 
 首个正式发布版本，覆盖「设备接入 → 数据采集 → 状态监控 → 控制下发 → 设备共享 → 移动端管理 → 规则引擎 → 配网 → 网关子设备 → 数据流转」完整闭环。
